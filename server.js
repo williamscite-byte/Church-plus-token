@@ -7,8 +7,8 @@ app.use(cors());
 app.use(express.json());
 
 // PASTE YOUR NEW KEYS HERE - from LiveKit
-const API_KEY = 'APIPaphw7SLSha5';
-const API_SECRET = 'XKwnaffxzwBk0Rejy6f66zugwW97fi8vpvqgfprzTrxM';
+const API_KEY = 'APIVE4PfwkbSqn7';
+const API_SECRET = 'SwGIrSmbyAwVT59TvAgM8aiNqfrbg3RU339ahNItsnT';
 const LIVEKIT_URL = 'wss://church-858ps8d9.livekit.cloud';
 
 app.post('/get-token', (req, res) => {
