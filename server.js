@@ -1,39 +1,38 @@
-// Church+ Token Server
 const express = require('express');
 const cors = require('cors');
 const { AccessToken } = require('livekit-server-sdk');
+
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// PASTE YOUR NEW KEYS HERE - from LiveKit
 const API_KEY = 'APIVE4PfwkbSqn7';
 const API_SECRET = 'SwGIrSmbyAwVT59TvAgM8aiNqfrbg3RU339ahNItsnT';
 const LIVEKIT_URL = 'wss://church-858ps8d9.livekit.cloud';
-
-app.post('/get-token', (req, res) => {
-  const { room, username, role } = req.body;
-  const at = new AccessToken(API_KEY, API_SECRET, {
-    identity: username,
-    ttl: '24h'
-  });
-  at.addGrant({
-    roomJoin: true,
-    room: room,
-    canPublish: role !== 'viewer',
-    canSubscribe: true
-  });
-  if (role === 'pastor') {
-    at.addGrant({ roomAdmin: true });
-  }
-  res.json({ token: at.toJwt(), url: LIVEKIT_URL });
-});
 
 app.get('/', (req, res) => {
   res.send('Church+ Token Server is Live!');
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log('Server running on port ' + PORT);
+app.get('/token', async (req, res) => {
+  const room = req.query.room || 'church-live';
+  const name = req.query.name || 'guest';
+
+  const at = new AccessToken(API_KEY, API_SECRET, {
+    identity: name,
+    ttl: '24h',
+  });
+  at.addGrant({
+    roomJoin: true,
+    room: room,
+    canPublish: true,
+    canSubscribe: true,
+    canPublishData: true,
+  });
+
+  const token = await at.toJwt();
+  res.json({ token, url: LIVEKIT_URL });
 });
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log('Running on ' + PORT));
