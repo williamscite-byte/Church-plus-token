@@ -6,8 +6,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const API_KEY = 'PASTE_YOUR_NEW_LIVEKIT_KEY_HERE';
-const API_SECRET = 'PASTE_YOUR_NEW_LIVEKIT_SECRET_HERE';
+const API_KEY = 'APIVE4PfwkbSqn7';
+const API_SECRET = 'SwGIrSmbyAwVT59TvAgM8aiNqfrbg3RU339ahNItsnT';
 const LIVEKIT_URL = 'wss://church-858ps8d9.livekit.cloud';
 
 app.get('/', (req, res) => {
